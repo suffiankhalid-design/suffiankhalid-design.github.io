@@ -678,7 +678,10 @@ const PROJECTS = [
    overview:"UI design for the Estate Sales by Wings mobile app, where people find current and upcoming estate sales near them. Users sign up with a phone number and a 4 digit code, browse sales with dates and timings, open a listing to see its description, photos and map location, and manage their profile and notification settings."},
   {id:"nutrasocial", grid:"p4", slides:Array.from({length:20},(_,i)=>`img/nutrasocial/${String(i+1).padStart(2,"0")}.jpg`), name:"NutraONE Social Media Posts", cat:"social", tags:["Social media","Supplements"],
    cover:"img/nutrasocial-thumb.jpg",
-   overview:"A set of social media posts for NutraONE, a supplement brand. The posts cover Apple Cider Vinegar, Biotin, Creatine, Folic Acid, Glutazon, Jointin-D and Magnifil, using playful product concepts, bold red and pink backgrounds and short benefit headlines."}
+   overview:"A set of social media posts for NutraONE, a supplement brand. The posts cover Apple Cider Vinegar, Biotin, Creatine, Folic Acid, Glutazon, Jointin-D and Magnifil, using playful product concepts, bold red and pink backgrounds and short benefit headlines."},
+  {id:"amazon", grid:true, bg:"#f2f2f2", slides:Array.from({length:42},(_,i)=>`img/amazon/${String(i+1).padStart(2,"0")}.jpg`), name:"NutraONE Amazon Listing Images", cat:"listing", tags:["Listing images","Supplements"],
+   cover:"img/amazon-thumb.jpg",
+   overview:"Amazon product listing images for six NutraONE supplements: Gluta Glime Glutathione, Magnifil Magnesium Glycinate, Trifolic Women hair complex, Wellception men's health, Ginsoden energy and focus, and Reginex skin youthfulness. Each set covers the product renders, usage directions, key benefits, ingredients, how to use and certifications, built on soft pink backgrounds with bold red headlines."}
 ];
 
 const INK = "#0d0507";
@@ -705,7 +708,7 @@ const $ = (s,r=document)=>r.querySelector(s);
 const app = $("#app");
 const esc = s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const byId = id=>PROJECTS.find(p=>p.id===id);
-const CATS=[["all","All"],["logo","Logo & Branding"],["web","Website design"],["social","Social media"],["pack","Packaging"],["app","Mobile app"]];
+const CATS=[["all","All"],["logo","Logo & Branding"],["web","Website design"],["social","Social media"],["listing","Listing images"],["pack","Packaging"],["app","Mobile app"]];
 const words=t=>t.split(" ").map((w,i)=>`<span class="tw"><span style="--d:${(i*0.06).toFixed(2)}s">${w}</span></span>`).join(" ");
 function allWorkView(){
   return `
