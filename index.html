@@ -237,6 +237,28 @@ details[open] .ans{animation:csrise .5s cubic-bezier(.2,.7,.2,1) both}
 .foot-cols>div.rv{transform:translateY(30px)}
 @media (prefers-reduced-motion:reduce){.hero2 .hero-img,.hero2 .dot,.hero2-text p,.hero2 .hero-actions,details[open] .ans{animation:none}.hd .tw>span{animation:none}}
 
+/* Brands section */
+.brands{background:var(--mist);overflow:hidden}
+.logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.logo-tile{position:relative;display:block;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:2/1;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.logo-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.logo-tile span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:99px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.logo-tile i{font-style:normal}
+.logo-tile:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.16)}
+.logo-tile:hover img{transform:scale(1.06)}
+.logo-tile:hover span,.logo-tile:focus-visible span{opacity:1;transform:none}
+.names{margin-top:clamp(18px,2.4vw,30px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-grid + .names{margin-top:clamp(28px,4vw,52px)}
+.names-track{display:flex;align-items:center;width:max-content;gap:clamp(22px,3vw,44px);animation:nmove 46s linear infinite}
+.names.rtl .names-track{animation-direction:reverse;animation-duration:52s}
+.names:hover .names-track{animation-play-state:paused}
+.names a{font-family:var(--display);font-size:clamp(2rem,5vw,4rem);line-height:1.15;text-decoration:none;white-space:nowrap;color:var(--ink);transition:color .25s}
+.names a:hover{color:var(--ember)}
+.names em{font-style:normal;color:var(--ember);font-size:clamp(1rem,2vw,1.6rem)}
+@keyframes nmove{to{transform:translateX(calc(-50% - clamp(11px,1.5vw,22px)))}}
+@media (max-width:900px){.logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo-tile span{display:none}}
+@media (prefers-reduced-motion:reduce){.names{-webkit-mask-image:none;mask-image:none;overflow:visible}.names-track{animation:none;flex-wrap:wrap;width:auto;gap:8px 22px}}
+
 /* Services fan */
 .services{overflow:hidden}
 .services .h2{text-align:center;margin:0 auto;max-width:12em}
@@ -381,8 +403,9 @@ details .ans{padding:0 56px 26px 0;color:var(--muted);max-width:40em}
   .plan .tag{min-height:0}
   .steps{grid-template-columns:1fr 1fr}
   .tools{grid-template-columns:1fr 1fr}
-  .fan{--cw:min(70vw,250px);--gap:14px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--gap);padding:30px 16px 30px;margin:0 calc(-1 * clamp(16px,2.4vw,32px))}
-  .scard{--r:0deg!important;--y:0px!important;scroll-snap-align:center;translate:calc(var(--k) * -1 * (1 - var(--p)) * (var(--cw) + var(--gap))) 0}
+  .fan{--cw:min(70vw,250px);--gap:14px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;gap:var(--gap);padding:30px 16px 30px;margin:0 calc(-1 * clamp(16px,2.4vw,32px))}
+  .fan::-webkit-scrollbar{display:none}
+  .scard{--r:0deg!important;--y:0px!important;scroll-snap-align:start;translate:none;scale:calc(.88 + .12 * var(--p));opacity:calc(.35 + .65 * var(--p));rotate:calc(var(--j) * (1 - var(--p)))}
   .scard:hover{transform:translateY(-6px)}
 }
 @media (max-width:760px){
@@ -423,7 +446,7 @@ details .ans{padding:0 56px 26px 0;color:var(--muted);max-width:40em}
       <a href="#about" data-route="about">About</a>
     </nav>
     <div class="head-cta">
-      <a class="pill" href="#home" data-go="contact">Get in touch</a>
+      <a class="pill" id="headWa" href="https://wa.me/923267338215" target="_blank" rel="noopener">Get in touch</a>
       <button class="menu-btn" id="menuOpen" aria-label="Open menu">Menu</button>
     </div>
   </div>
@@ -440,7 +463,7 @@ details .ans{padding:0 56px 26px 0;color:var(--muted);max-width:40em}
     <a href="#home" data-go="services">Services</a>
     <a href="#home" data-go="pricing">Pricing</a>
     <a href="#about" data-route="about">About</a>
-    <a href="#home" data-go="contact">Get in touch</a>
+    <a id="menuWa" href="https://wa.me/923267338215" target="_blank" rel="noopener">Get in touch</a>
   </nav>
 </div>
 
@@ -521,6 +544,26 @@ const FAQ = [
   ["How does payment work?","I take 50% in advance to start, and the remaining 50% when the design is approved and before I send the final files."],
   ["Do you work with clients abroad?","Yes. I work remotely with clients anywhere and keep communication simple over email or WhatsApp."],
   ["How do we get started?","Send me a short message about your business, what you need and when you need it. I will reply with questions, a quote and a start date."]
+];
+const BRANDS = [
+  {name:"Skintelligent", id:"skintelligent", logo:"img/brand-skintelligent.jpg"},
+  {name:"Karakoram Naturals", id:"karakoram", logo:"img/brand-karakoram.jpg"},
+  {name:"Honest Seamoss", id:"seamoss", logo:"img/brand-seamoss.jpg"},
+  {name:"Amanox Capital", id:"amanox", logo:"img/brand-amanox.jpg"},
+  {name:"NutraONE", id:"nutraone"},
+  {name:"AFTERHOURS", id:"afterhours"},
+  {name:"Sipsation", id:"sipsation"},
+  {name:"La Purity", id:"lapurity"},
+  {name:"Aplix", id:"aplix"},
+  {name:"Nova Skincare", id:"nova"},
+  {name:"Poptime", id:"poptime"},
+  {name:"Buddha Bar", id:"buddha"},
+  {name:"Beilo For Her", id:"beilo"},
+  {name:"Swoxy Studio", id:"swoxy"},
+  {name:"Logofai", id:"logofai"},
+  {name:"Dive for Lives", id:"dive"},
+  {name:"Bria Quartz", id:"bria"},
+  {name:"Estate Sales by Wings", id:"wings"}
 ];
 const REVIEWS = [
   {c:"w", n:"Client Name", r:"Founder, Brand Name", q:"Add a client review here. Mention the project, how the process felt and what changed after launch."},
@@ -689,9 +732,10 @@ function homeView(){
     <div>${FAQ.map((f,i)=>`<details${i===0?" open":""}><summary>${esc(f[0])}<i></i></summary><div class="ans">${esc(f[1])}</div></details>`).join("")}</div>
   </div></section>
 
-  <section class="sec reviews" id="reviews"><div class="wrap rev-grid">
-    <h2 class="h2">Trusted by brands, loved by clients</h2>
-    <div class="rev-stack">${REVIEWS.map(r=>`<figure class="rev ${r.c}" style="margin:0"><q>${esc(r.q)}</q><footer><div class="av">${esc(r.n[0])}</div><div><b>${esc(r.n)}</b><small>${esc(r.r)}</small></div></footer></figure>`).join("")}</div>
+  <section class="sec brands" id="brands"><div class="wrap">
+    <div class="sec-head"><h2 class="h2">Brands I've worked with</h2><p class="lead">From skincare and supplements to fintech and food, these are some of the brands I have designed for.</p></div>
+    <div class="logo-grid">${BRANDS.filter(b=>b.logo).map(b=>`<a class="logo-tile" href="#project-${b.id}" aria-label="${esc(b.name)} case study"><img src="${b.logo}" alt="${esc(b.name)} logo" loading="lazy"><span>${esc(b.name)} <i>↗</i></span></a>`).join("")}</div>
+    ${[0,1].map(row=>{const list=BRANDS.filter((_,i)=>i%2===row); const items=list.map(b=>`<a href="#project-${b.id}">${esc(b.name)}</a><em aria-hidden="true">✦</em>`).join(""); return `<div class="names ${row?"rtl":""}"><div class="names-track">${items}${items}</div></div>`;}).join("")}
   </div></section>
 
   <section class="sec" id="pricing"><div class="wrap">
@@ -812,14 +856,14 @@ function projectFX(r){
   if(r==="project") sel=".cs-grid img,.cs-full img,.page-top .more-row,.similar .h2,.similar .proj,.next-row";
   if(r==="allwork") sel=".work .proj";
   if(r==="about") sel=".cs-block,.chips span,.tool,.step";
-  if(r==="home") sel=".work .proj,.plan,.rev,#faq details,.pack-note";
+  if(r==="home") sel=".work .proj,.plan,.logo-tile,#faq details,.pack-note";
   const grid=document.querySelector(".cs-grid, .work");
   const cols=grid?Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(" ").length):1;
   const inFx=(r==="home")?document.querySelectorAll(".work .proj"):null;
   if(sel) [...document.querySelectorAll(sel)].forEach(el=>{
     el.classList.add("rv");
-    const par=el.closest(".cs-grid, .work, .chips, .tools, .steps, .plans, .rev-stack, .faq-grid > div");
-    if(par){ const k=[...par.children].indexOf(el); const step=par.matches(".work")?110:par.matches(".cs-grid")?90:par.matches(".plans")?140:par.matches(".rev-stack")?120:70; if(par.matches(".cs-grid")) el.style.setProperty("--rot",((k%cols)%2?2.2:-2.2)+"deg"); el.style.transitionDelay=((par.matches(".work")||par.matches(".cs-grid")?(k%cols):k)*step)+"ms"; }
+    const par=el.closest(".cs-grid, .work, .chips, .tools, .steps, .plans, .logo-grid, .faq-grid > div");
+    if(par){ const k=[...par.children].indexOf(el); const step=par.matches(".work")?110:par.matches(".cs-grid")?90:par.matches(".plans")?140:par.matches(".logo-grid")?110:70; if(par.matches(".cs-grid")) el.style.setProperty("--rot",((k%cols)%2?2.2:-2.2)+"deg"); el.style.transitionDelay=((par.matches(".work")||par.matches(".cs-grid")?(k%cols):k)*step)+"ms"; }
     rvObs.observe(el);
   });
   /* headings: words slide up when scrolled into view (pages' own headings + footer) */
@@ -896,6 +940,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#sheet").classL
 $("#logo").textContent=SITE.name; $("#logo2").textContent=SITE.name;
 $("#socials").innerHTML=SITE.socials.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("");
 $("#footMail").href="mailto:"+SITE.email; $("#footMail2").href="mailto:"+SITE.email; $("#footMail2").textContent=SITE.email;
+const waMsg=SITE.whatsappLink+"?text="+encodeURIComponent("Hi "+SITE.name.split(" ")[0]+", I saw your portfolio and I would like to talk about a project."); ["#headWa","#menuWa"].forEach(i=>{const a=$(i); if(a) a.href=waMsg;});
 $("#footWa").href=SITE.whatsappLink; $("#footWa").textContent="WhatsApp "+SITE.whatsapp; $("#footWa").target="_blank"; $("#footWa").rel="noopener";
 $("#copy").textContent="© "+new Date().getFullYear()+" "+SITE.name+". All rights reserved.";
 route();
