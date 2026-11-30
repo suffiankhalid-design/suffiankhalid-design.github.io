@@ -939,8 +939,8 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#sheet").classL
 /* ============ Static bits ============ */
 $("#logo").textContent=SITE.name; $("#logo2").textContent=SITE.name;
 $("#socials").innerHTML=SITE.socials.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("");
-$("#footMail").href="mailto:"+SITE.email; $("#footMail2").href="mailto:"+SITE.email; $("#footMail2").textContent=SITE.email;
-const waMsg=SITE.whatsappLink+"?text="+encodeURIComponent("Hi "+SITE.name.split(" ")[0]+", I saw your portfolio and I would like to talk about a project."); ["#headWa","#menuWa"].forEach(i=>{const a=$(i); if(a) a.href=waMsg;});
+$("#footMail2").href="mailto:"+SITE.email; $("#footMail2").textContent=SITE.email;
+const waMsg=SITE.whatsappLink+"?text="+encodeURIComponent("Hi "+SITE.name.split(" ")[0]+", I saw your portfolio and I would like to talk about a project."); ["#headWa","#menuWa","#footMail"].forEach(i=>{const a=$(i); if(a){a.href=waMsg; a.target="_blank"; a.rel="noopener";}});
 $("#footWa").href=SITE.whatsappLink; $("#footWa").textContent="WhatsApp "+SITE.whatsapp; $("#footWa").target="_blank"; $("#footWa").rel="noopener";
 $("#copy").textContent="© "+new Date().getFullYear()+" "+SITE.name+". All rights reserved.";
 route();
